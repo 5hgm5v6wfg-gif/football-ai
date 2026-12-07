@@ -1,4 +1,204 @@
 <!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Football AI Pro</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+body{
+background:#0d1117;
+color:white;
+padding-bottom:80px;
+}
+
+header{
+padding:20px;
+text-align:center;
+}
+
+h1{
+font-size:34px;
+}
+
+.subtitle{
+color:#999;
+margin-top:5px;
+}
+
+.page{
+display:none;
+padding:15px;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:#161b22;
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.btn{
+border:none;
+padding:18px;
+border-radius:15px;
+font-size:16px;
+font-weight:bold;
+color:white;
+}
+
+.blue{background:#2563eb;}
+.green{background:#10b981;}
+.orange{background:#f97316;}
+.purple{background:#8b5cf6;}
+
+.match{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:15px;
+}
+
+.team{
+text-align:center;
+width:40%;
+}
+
+.center{
+text-align:center;
+}
+
+.progress{
+width:100%;
+height:15px;
+background:#222;
+border-radius:20px;
+margin-top:10px;
+overflow:hidden;
+}
+
+.bar{
+width:89%;
+height:100%;
+background:#22c55e;
+}
+
+.chat{
+background:#222;
+padding:12px;
+border-radius:12px;
+margin-top:10px;
+}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:65px;
+background:#161b22;
+display:flex;
+justify-content:space-around;
+align-items:center;
+border-top:1px solid #333;
+}
+
+.icon{
+font-size:28px;
+background:none;
+border:none;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+
+let p = prompt("Password");
+
+if(p !== "Michael2027"){
+document.write("<h1 style='color:red;text-align:center;margin-top:100px'>Accesso Negato</h1>");
+throw new Error();
+}
+
+</script>
+
+<header>
+
+<h1>⚽ Football AI</h1>
+
+<p class="subtitle">
+Analisi calcistica intelligente
+</p>
+
+</header>
+
+<div id="home" class="page active">
+
+<div class="card">
+
+<h2>Partita del Giorno</h2>
+
+<div class="match">
+
+<div class="team">
+<h3>Inter</h3>
+86/100
+</div>
+
+<div class="center">
+20:45
+<br>
+VS
+</div>
+
+<div class="team">
+<h3>Milan</h3>
+74/100
+</div>
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="btn blue" onclick="showPage('team')">
+🔍 Squadra
+</button>
+
+<button class="btn green" onclick="showPage('predict')">
+📈 Pronostici
+</button>
+
+<button class="btn orange">
+🏆 Serie A
+</button>
+
+<button class="btn purple" onclick="showPage('chat')">
+
 <html>
 <head>
 <meta charset="UTF-8">
