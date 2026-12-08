@@ -97,6 +97,61 @@ margin-top:15px;
 text-align:center;
 width:40%;
 }
+function calcolaForzaSquadra(dati) {
+
+    let punteggio = 50;
+
+    // Ultime 5 partite
+    dati.risultati.forEach(r => {
+
+        if (r === "W") punteggio += 6;
+        if (r === "D") punteggio += 2;
+        if (r === "L") punteggio -= 2;
+
+    });
+
+    // Gol fatti
+    punteggio += dati.golFatti * 0.6;
+
+    // Gol subiti
+    punteggio -= dati.golSubiti * 0.4;
+
+    // Casa
+    if (dati.casa) {
+        punteggio += 5;
+    }
+
+    // Assenze
+    punteggio -= dati.portieriAssenti * 5;
+    punteggio -= dati.difensoriAssenti * 3;
+    punteggio -= dati.centrocampistiAssenti * 2;
+    punteggio -= dati.attaccantiAssenti * 4;
+
+    // Limiti
+    if (punteggio > 100) punteggio = 100;
+    if (punteggio < 0) punteggio = 0;
+
+    return Math.round(punteggio);
+}
+function calcolaPronostico(casa, ospite) {
+
+    const differenza = casa - ospite;
+
+    let home = 45 + differenza * 0.7;
+    let draw = 25 - Math.abs(differenza) * 0.15;
+    let away = 100 - home - draw;
+
+    home = Math.max(5, Math.min(90, home));
+    draw = Math.max(5, Math.min(35, draw));
+    away = Math.max(5, Math.min(90, away));
+
+    return {
+        home: Math.round(home),
+        draw: Math.round(draw),
+        away: Math.round(away)
+    };
+
+}
 
 .center{
 text-align:center;
